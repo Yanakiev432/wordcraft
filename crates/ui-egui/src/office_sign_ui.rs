@@ -228,15 +228,13 @@ impl OfficeSignUi {
             .name("craft-signed-broker-verify".into())
             .spawn(move || {
                 let result = std::panic::catch_unwind(|| {
-                    verify_stable_saved_bytes(&saved, || match craft_signing_core::office_host::verify_office_via_installed_signer(
-                        &saved, kind, false
-                    )? {
-                        craft_signing_core::broker_protocol::OfficeIntegrity::IntegrityPass => Ok(
-                            format!("Signed module v2: OPC integrity PASS for {}. Certificate trust and eIDAS QES were NOT assessed.", saved.display())
-                        ),
-                        craft_signing_core::broker_protocol::OfficeIntegrity::IntegrityRejected => Err(
-                            "Signed module v2 rejected the Office signature integrity check.".into()
-                        ),
+                    verify_stable_saved_bytes(&saved, || {
+                        let result = craft_signing_core::office_host::verify_office_detailed(&saved, kind, false)?;
+                        let message = result.user_message();
+                        match result.integrity {
+                            craft_signing_core::broker_protocol::OfficeIntegrity::IntegrityPass => Ok(message),
+                            craft_signing_core::broker_protocol::OfficeIntegrity::IntegrityRejected => Err(message),
+                        }
                     })
                 }).unwrap_or_else(|_| Err("Authenticated Office verification worker failed".into()));
                 let _ = tx.send(result);

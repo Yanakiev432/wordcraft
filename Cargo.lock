@@ -1131,7 +1131,7 @@ dependencies = [
 [[package]]
 name = "craft-signing-core"
 version = "0.1.0"
-source = "git+https://github.com/Yanakiev432/craft-signing-core.git?rev=5b5c14c4e7668cf15cce128750b80a6113fc5f31#5b5c14c4e7668cf15cce128750b80a6113fc5f31"
+source = "git+https://github.com/Yanakiev432/craft-signing-core.git?rev=d35f24ed82ad67540d4c61edd547b12b016827d8#d35f24ed82ad67540d4c61edd547b12b016827d8"
 dependencies = [
  "cc",
  "chrono",
@@ -1468,7 +1468,7 @@ dependencies = [
  "libc",
  "option-ext",
  "redox_users",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -5746,7 +5746,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.3",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix 1.1.5",
  "windows-sys 0.61.2",

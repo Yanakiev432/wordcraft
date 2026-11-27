@@ -81,7 +81,7 @@ same output on every machine.
 ";
 
 /// The subcommands, in `USAGE` order; `--help` or `-h` after any of them prints `USAGE` (#968).
-const SUBCOMMANDS: &[&str] = &["opc-sign", "opc-verify", "convert", "info", "text", "inspect", "render", "run", "commands", "parity", "mcp", "zotero"];
+const SUBCOMMANDS: &[&str] = &["opc-sign", "opc-verify", "opc-inspect", "convert", "info", "text", "inspect", "render", "run", "commands", "parity", "mcp", "zotero"];
 
 fn wants_help(cmd: &str, rest: &[String]) -> bool {
     SUBCOMMANDS.contains(&cmd) && rest.iter().any(|a| a == "--help" || a == "-h")
@@ -555,7 +555,7 @@ fn run<S: AsRef<OsStr>>(args: &[S]) -> Result<(), Failure> {
         return write_stdout(|o| write!(o, "{USAGE}"));
     }
     match cmd {
-        "opc-sign" | "opc-verify" => {
+        "opc-sign" | "opc-verify" | "opc-inspect" => {
             let report = opc_signature::execute(cmd, &rest, "docx")?;
             write_stdout(|o| writeln!(o, "{report}"))
         }

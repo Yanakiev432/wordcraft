@@ -5,7 +5,7 @@
 #[cfg(target_os = "windows")]
 pub(crate) fn execute(cmd: &str, args: &[String], extension: &str) -> Result<String, String> {
     use craft_signing_core::format_contract::{DocumentFamily, FormatBinding, SignatureStandard};
-    use craft_signing_core::opc_native::{sign_opc_inprocess, verify_opc_inprocess};
+    use craft_signing_core::opc_native::{inspect_opc_inprocess, sign_opc_inprocess, verify_opc_inprocess};
     use std::io::Read;
     use std::path::Path;
 
@@ -27,6 +27,14 @@ pub(crate) fn execute(cmd: &str, args: &[String], extension: &str) -> Result<Str
     binding.preflight_container(&header).map_err(str::to_owned)?;
 
     match cmd {
+        // Diagnostic completion is exit 0; strict_pass is the actual verdict.
+        // The legacy opc-verify command retains its strict exit semantics.
+        "opc-inspect" => {
+            if args.len() != 1 { return Err("opc-inspect syntax: opc-inspect <document>".into()); }
+            let report = inspect_opc_inprocess(input)?;
+            if !report.is_consistent() { return Err("Inconsistent native OPC report".into()); }
+            serde_json::to_string(&report).map_err(|_| "Cannot serialize OPC report".into())
+        }
         "opc-verify" => {
             if args.len() != 1 {
                 return Err("opc-verify syntax: opc-verify <document>".into());
